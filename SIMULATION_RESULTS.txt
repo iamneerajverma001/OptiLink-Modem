@@ -1,0 +1,84 @@
+﻿Starting OptiLink x86 Unified Pipeline Simulation Suite...
+
+=================================================================
+Testing: ENC=0, FEC=0
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=0, FEC=1
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=0, FEC=2
+[PASS] Message Received: 'OptiLinkª'
+
+=================================================================
+Testing: ENC=0, FEC=3
+[PASS] Message Received: 'OptiLink¡'
+
+=================================================================
+Testing: ENC=1, FEC=0
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=1, FEC=1
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=1, FEC=2
+[PASS] Message Received: 'OptiLinkù'
+
+=================================================================
+Testing: ENC=1, FEC=3
+[PASS] Message Received: 'OptiLink≈'
+
+=================================================================
+Testing: ENC=2, FEC=0
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=2, FEC=1
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=2, FEC=2
+[PASS] Message Received: 'OptiLinkτ'
+
+=================================================================
+Testing: ENC=2, FEC=3
+[PASS] Message Received: 'OptiLink+'
+
+=================================================================
+Testing: ENC=4, FEC=0
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=4, FEC=1
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=4, FEC=2
+[PASS] Message Received: 'OptiLinkF'
+
+=================================================================
+Testing: ENC=4, FEC=3
+[PASS] Message Received: 'OptiLinki'
+
+=================================================================
+Testing: ENC=5, FEC=0
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=5, FEC=1
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=5, FEC=2
+[PASS] Message Received: 'OptiLink'
+
+=================================================================
+Testing: ENC=5, FEC=3
+[PASS] Message Received: 'OptiLink"'
+
+=================================================================
+SIMULATION COMPLETE: 20 PASS, 0 FAIL

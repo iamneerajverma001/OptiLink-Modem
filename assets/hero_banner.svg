@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="340" viewBox="0 0 1600 340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0c1222"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="340" fill="url(#bg)"/>
+  <rect x="40" y="30" width="1520" height="280" rx="20" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Accent bar -->
+  <rect x="40" y="30" width="8" height="280" rx="4" fill="url(#accent)"/>
+
+  <!-- Title -->
+  <text x="100" y="105" font-family="'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="800" fill="#f8fafc" letter-spacing="-1">OptiLink Modem</text>
+  <text x="530" y="105" font-family="'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="300" fill="#64748b" letter-spacing="-1">v4.0</text>
+
+  <!-- Tagline -->
+  <text x="100" y="148" font-family="'Segoe UI', system-ui, sans-serif" font-size="22" fill="#94a3b8">Software-Defined VLC Modem · Hardware-Agnostic · Dynamic Adaptive Modulation &amp; Coding</text>
+
+  <!-- Feature pills -->
+  <rect x="100" y="180" width="90" height="32" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="145" y="201" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" fill="#38bdf8">C99</text>
+
+  <rect x="205" y="180" width="140" height="32" rx="16" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
+  <text x="275" y="201" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" fill="#a78bfa">STM32 · ESP32</text>
+
+  <rect x="360" y="180" width="120" height="32" rx="16" fill="#1e293b" stroke="#34d399" stroke-width="1"/>
+  <text x="420" y="201" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" fill="#34d399">20/20 Pass</text>
+
+  <rect x="495" y="180" width="160" height="32" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+  <text x="575" y="201" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" fill="#fbbf24">Simplex AMC</text>
+
+  <rect x="670" y="180" width="120" height="32" rx="16" fill="#1e293b" stroke="#f472b6" stroke-width="1"/>
+  <text x="730" y="201" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" fill="#f472b6">MIT License</text>
+
+  <!-- Author line -->
+  <text x="100" y="265" font-family="'Segoe UI', system-ui, sans-serif" font-size="16" fill="#475569">Developed by</text>
+  <text x="210" y="265" font-family="'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="700" fill="#e2e8f0">Neeraj</text>
+  <text x="267" y="265" font-family="'Segoe UI', system-ui, sans-serif" font-size="16" fill="#475569">— ECE, IIT Jodhpur</text>
+
+  <!-- Decorative circles -->
+  <circle cx="1350" cy="120" r="100" fill="#06b6d4" opacity="0.06"/>
+  <circle cx="1380" cy="160" r="60" fill="#8b5cf6" opacity="0.08"/>
+  <circle cx="1300" cy="200" r="40" fill="#34d399" opacity="0.06"/>
+</svg>

@@ -1,0 +1,33 @@
+# Build outputs
+**/build/
+**/cmake-build-*/
+**/*.elf
+**/*.bin
+**/*.hex
+**/*.map
+**/*.obj
+**/*.o
+**/*.a
+**/*.lib
+
+# CMake specific
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+*.tar.gz
