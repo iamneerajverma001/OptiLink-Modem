@@ -5,33 +5,85 @@
 OptiLink is platform-agnostic, but pre-configured builds are available for popular microcontrollers.
 
 ### STM32 (STM32CubeIDE)
-**TX / RX Firmware:**
+
+#### TX Firmware
 1. Open STM32CubeIDE.
-2. Import `TX.V4/` or `RX.V4/` as an existing project.
-3. Pre-configured for **STM32F412ZG** (Nucleo-144 board).
+2. Import `TX.V4/` as an existing project.
+3. The project is pre-configured for **STM32F412ZG** (Nucleo-144 board).
 4. Build → Flash → Open a serial terminal at **115200 baud**.
 
+#### RX Firmware
+1. Open STM32CubeIDE.
+2. Import `RX.V4/` as an existing project.
+3. Build → Flash → The receiver starts in **idle/scan** mode immediately.
+4. Open a serial terminal to see the telemetry dashboard.
+
+---
+
 ### ESP32 (ESP-IDF)
-**TX / RX Firmware:**
-1. Setup ESP-IDF environment (`. ./export.sh`).
-2. Copy `common/` and the `platform/esp32/lifi_hal_esp32.c` into a new ESP-IDF project component.
-3. Configure target: `idf.py set-target esp32` (or esp32s3).
-4. Build and flash: `idf.py build flash monitor`.
+
+#### TX Firmware
+1. Setup your ESP-IDF environment (e.g., `. ./export.sh`).
+2. Create a new ESP-IDF project and copy the `common/` folder into your project's components.
+3. Copy `platform/esp32/lifi_hal_esp32.c` and configure it for the TX GPIO pins.
+4. Configure the target: `idf.py set-target esp32` (or your specific ESP32 variant).
+5. Build and flash the transmitter: `idf.py build flash monitor`.
+
+#### RX Firmware
+1. Follow the same component setup as the TX firmware.
+2. Configure `platform/esp32/lifi_hal_esp32.c` to read from the ADC connected to your photodiode.
+3. Make sure the RX project initializes `RX_MAC_Init()` instead of TX controllers.
+4. Build and flash the receiver: `idf.py build flash monitor`.
+
+---
 
 ### Arduino IDE (Any compatible board)
-1. Copy the `common/` folder contents into your Arduino sketch folder.
-2. Create your own `.ino` file and implement the 6 `LIFI_HAL_*` functions (e.g., using `analogRead()` for RX and `digitalWrite()` for TX).
-3. Select your board (e.g., Arduino Uno R4 or Teensy 4.0) and click Upload.
-4. *Note: For high data rates, hardware timers are recommended over the standard Arduino API.*
+
+#### TX Firmware
+1. Copy the `common/` folder contents directly into your Arduino sketch folder.
+2. Create a `TX_Main.ino` sketch.
+3. Implement the `LIFI_HAL_TX_*` functions using `digitalWrite()` or hardware PWM.
+4. Select your board (e.g., Arduino Uno R4 or Teensy 4.0).
+5. Click Upload to flash the transmitter.
+
+#### RX Firmware
+1. Copy the `common/` folder contents into a separate Arduino sketch folder.
+2. Create an `RX_Main.ino` sketch.
+3. Implement the `LIFI_HAL_RX_*` functions using `analogRead()` or high-speed ADC polling.
+4. Select your receiving board.
+5. Click Upload and open the Serial Monitor to view telemetry.
+
+---
 
 ### Generic ARM / RTOS Environments
-1. Include the `common/` directory in your Makefile or CMakeLists.
-2. Provide a `lifi_hal_arm.c` implementing the hardware abstractions (timers, ADCs, GPIO).
-3. The core math uses standard C99 (`stdint.h`, `math.h`), ensuring compilation across GCC/Clang with `arm-none-eabi`.
+
+#### TX Firmware
+1. Include the `common/` directory in your TX project's Makefile or CMakeLists.
+2. Provide a `lifi_hal_arm.c` implementing the hardware timer and GPIO abstractions for transmission.
+3. Compile using GCC/Clang with `arm-none-eabi`.
+4. Flash using your preferred JTAG/SWD tool (e.g., OpenOCD or J-Link).
+
+#### RX Firmware
+1. Include the `common/` directory in your RX project's Makefile or CMakeLists.
+2. Implement the ADC and DPLL timing abstractions in `lifi_hal_arm.c` for reception.
+3. Compile using GCC/Clang with `arm-none-eabi`.
+4. Flash using your preferred JTAG/SWD tool.
+
+---
 
 ### FPGA (Soft-Core / HLS)
-1. For Xilinx MicroBlaze or Intel Nios II, OptiLink compiles directly as a bare-metal C application.
-2. To synthesize the DSP pipeline (e.g., DPLL, RS-FEC) directly into RTL, use Vivado HLS. The pipeline architecture is strictly bounded and suitable for hardware acceleration.
+
+#### TX Bitstream / Firmware
+1. For Xilinx MicroBlaze or Intel Nios II, compile the TX pipeline as a bare-metal C application.
+2. To synthesize into RTL, map the `TX_Controller_Send` path using Vivado HLS.
+3. Route the output signal to a high-speed FPGA output pin driving the LED.
+4. Program the FPGA.
+
+#### RX Bitstream / Firmware
+1. Compile the RX pipeline as a bare-metal C application on your soft-core processor.
+2. Alternatively, synthesize the DSP receiver block (DPLL, RS-FEC) via Vivado HLS for hardware acceleration.
+3. Route the ADC input stream to the FPGA fabric.
+4. Program the FPGA.
 
 ### Wiring
 - **TX board**: Connect an LED or laser diode to the configured GPIO pin (see your platform's `tx_hw.c` or HAL).
