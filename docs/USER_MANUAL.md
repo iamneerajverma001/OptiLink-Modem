@@ -1,22 +1,42 @@
 # User Manual
 
-## 1. Building for STM32 (STM32CubeIDE)
+## 1. Building for Target Hardware
 
-### TX Firmware
+OptiLink is platform-agnostic, but pre-configured builds are available for popular microcontrollers.
+
+### STM32 (STM32CubeIDE)
+**TX / RX Firmware:**
 1. Open STM32CubeIDE.
-2. Import `TX.V4/` as an existing project.
-3. The project is pre-configured for **STM32F412ZG** (Nucleo-144 board).
+2. Import `TX.V4/` or `RX.V4/` as an existing project.
+3. Pre-configured for **STM32F412ZG** (Nucleo-144 board).
 4. Build → Flash → Open a serial terminal at **115200 baud**.
 
-### RX Firmware
-1. Import `RX.V4/` as an existing project.
-2. Build → Flash → The receiver starts in **idle/scan** mode immediately.
-3. Open a serial terminal to see the telemetry dashboard.
+### ESP32 (ESP-IDF)
+**TX / RX Firmware:**
+1. Setup ESP-IDF environment (`. ./export.sh`).
+2. Copy `common/` and the `platform/esp32/lifi_hal_esp32.c` into a new ESP-IDF project component.
+3. Configure target: `idf.py set-target esp32` (or esp32s3).
+4. Build and flash: `idf.py build flash monitor`.
+
+### Arduino IDE (Any compatible board)
+1. Copy the `common/` folder contents into your Arduino sketch folder.
+2. Create your own `.ino` file and implement the 6 `LIFI_HAL_*` functions (e.g., using `analogRead()` for RX and `digitalWrite()` for TX).
+3. Select your board (e.g., Arduino Uno R4 or Teensy 4.0) and click Upload.
+4. *Note: For high data rates, hardware timers are recommended over the standard Arduino API.*
+
+### Generic ARM / RTOS Environments
+1. Include the `common/` directory in your Makefile or CMakeLists.
+2. Provide a `lifi_hal_arm.c` implementing the hardware abstractions (timers, ADCs, GPIO).
+3. The core math uses standard C99 (`stdint.h`, `math.h`), ensuring compilation across GCC/Clang with `arm-none-eabi`.
+
+### FPGA (Soft-Core / HLS)
+1. For Xilinx MicroBlaze or Intel Nios II, OptiLink compiles directly as a bare-metal C application.
+2. To synthesize the DSP pipeline (e.g., DPLL, RS-FEC) directly into RTL, use Vivado HLS. The pipeline architecture is strictly bounded and suitable for hardware acceleration.
 
 ### Wiring
-- **TX board**: Connect an LED or laser diode to the configured GPIO pin (see `tx_hw.c`).
-- **RX board**: Connect a photodiode to the ADC input pin (see `rx_hw.c`).
-- **UART**: Both boards output diagnostics on UART2 at 115200 baud.
+- **TX board**: Connect an LED or laser diode to the configured GPIO pin (see your platform's `tx_hw.c` or HAL).
+- **RX board**: Connect a photodiode to the ADC input pin (see your platform's `rx_hw.c` or HAL).
+- **UART**: Both boards output diagnostics on the default serial port at 115200 baud.
 
 ---
 

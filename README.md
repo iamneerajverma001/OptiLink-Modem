@@ -5,11 +5,13 @@
 
   <br/>
 
-  ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+  ![License](https://img.shields.io/badge/License-Non--Commercial-red?style=flat-square)
   ![Language](https://img.shields.io/badge/Language-C99-informational?style=flat-square)
   ![Platform](https://img.shields.io/badge/Platform-STM32%20%7C%20ESP32%20%7C%20x86-brightgreen?style=flat-square)
   ![Tests](https://img.shields.io/badge/Pipeline%20Test-20%2F20%20Pass-success?style=flat-square)
   ![AMC](https://img.shields.io/badge/AMC-Simplex%20Dynamic-blueviolet?style=flat-square)
+
+  [**🌐 View Digital Twin Live Simulation**](https://example.com/digital-twin-placeholder)
 
   **A production-ready, software-defined optical modem with dynamic Adaptive Modulation & Coding.**
   <br/>Built for visible light communication (VLC), free-space optical (FSO), and fiber links.
@@ -312,7 +314,7 @@ The `x86_sim/` suite runs the **complete TX→RX pipeline** in software across a
 
 ## License
 
-MIT License — Copyright (c) 2026 Neeraj. See [`LICENSE`](LICENSE).
+Academic and Non-Commercial Research License — Copyright (c) 2026 Neeraj. Commercial use and distribution require explicit permission. See [`LICENSE`](LICENSE).
 
 ---
 
